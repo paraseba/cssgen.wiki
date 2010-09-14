@@ -43,3 +43,31 @@ You can nest rules and the selector will be generated accordingly.
       :margin 0)   ; more properties here
 </code>
 </pre>
+
+Sometimes in the nested rule, you need the parent rule selector, you can use <code>&</code> and it will get replaced
+
+<pre>
+<code>
+    (rule "a"
+      :color "#00C"
+
+      (rule "&:hover"  ; this will generate a rule for a:hover
+        :color "#0CC"))
+</code>
+</pre>
+
+In that case, you could simply write <code>(rule "a:hover"</code> but, if the second rule comes from a reusable function <code>&</code> becomes very useful:
+
+<pre>
+<code>
+    (def hover (rule "&:hover" :color :#0CC))
+
+    (rule "a.button"
+      :color "#00C"
+      hover)
+
+    (rule "a.big"
+       :font-size (em 2.1)
+       hover)
+</code>
+</pre>
