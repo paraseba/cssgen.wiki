@@ -31,4 +31,4 @@ Great results are obtained combining mixins with function calls
 </code>
 </pre>
 
-Mixing are the primary source of code reuse in cssgen. In the future, I'll try to generate a cssgen version of "compass":http://compass-style.org/ that will give access to a large number of useful mixins.
+Mixing are the primary source of code reuse in cssgen. You could create your library of reusable mixins, and your CSS will become incredibly semantic and legible. In the future, I'll try to generate a cssgen version of "compass":http://compass-style.org/ that will give access to a large number of useful mixins.
