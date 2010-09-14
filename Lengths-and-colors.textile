@@ -1,0 +1,42 @@
+You can use several methods to identify a length or a color:
+
+* <code>:width "1px"</code>
+* <code>:width :1px</code>
+* <code>:color "#abc"</code>
+* <code>:color :#abc</code>
+* etc.
+
+But cssgen provides types which have more "intelligence":
+
+* <code>(em 1.5)</code>
+* <code>(ex 5)</code>
+* <code>(px 960)</code>
+* <code>(in 5)</code>
+* <code>(cm 5.5)</code>
+* <code>(mm 55)</code>
+* <code>(pt 12)</code>
+* <code>(pc 0)</code>
+* <code>(% 62)</code>
+* <code>(col :#abc)</code>
+
+When you define your values like this, you can evaluate basic arithmetic expressions with them
+
+<pre>
+<code>
+  (def width (px 960))
+  (def margin (px 5))
+  (def primary-width (- (* 0.62 width) (* 2 margin)))
+</code>
+</pre>
+
+Valid length operations are:
+
+* + applied to lengths of the same unit (like in core, + can take from 0 to an undefined number of arguments)
+* - applied to lengths of the same unit (like in core, + can take from 1 to an undefined number of arguments)
+* * applied to a length and a number (number * length and length * number) 
+* / applied to a length and a number
+
+Color expressions operate on each color component independently. Valid operations are
+
+* +, -, * and / applied to colors
+* +, -, * and / applied to a color and a number (the number is applied to each component) 
