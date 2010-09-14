@@ -5,5 +5,6 @@ cssgen is a "clojure":http://clojure.org/ library to generate CSS files from clo
 h2. Read more
 
 * [[Defining rules]]
+* [[Mixins]]
 * [[Lengths and colors]]
 * [[Motivation]]
