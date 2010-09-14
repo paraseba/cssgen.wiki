@@ -1,1 +1,29 @@
-CSS rules are defined using the <code>rule</code> function
+CSS rules are defined using the <code>rule</code> function. The first argument is the selector and the rest is a list of properties name/value pairs, or nested rules
+
+<pre>
+<code>
+  (rule "ul#nav, ol"
+    :color :black
+    :background-color :#ddd
+    :padding [:1px "2px" (px 3) 0])
+</code>
+</pre>
+
+This will generate
+
+<pre>
+<code>
+ul#nav, ol {
+  color: black;
+  background-color: #ddd;
+  padding: 1px 2px 3px 0;
+}
+</code>
+</pre>
+
+As you can see, property values could be strings, keywords, integers, or any other type that can be printed using <code>clojure.contrib.strib.as-str</code>. For multiple value properties, you have the option to use a sequence of values, like in the <code>padding</code> property above. This is useful when one or more of the values is obtained using a var or a function call:
+
+<pre>
+<code>
+(rule "#list"
+  :padding [0 "5px" (calculate-bottom-padding 0 5) left-padding]) 
