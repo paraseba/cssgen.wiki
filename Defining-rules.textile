@@ -21,9 +21,25 @@ ul#nav, ol {
 </code>
 </pre>
 
-As you can see, property values could be strings, keywords, integers, or any other type that can be printed using <code>clojure.contrib.strib.as-str</code>. For multiple value properties, you have the option to use a sequence of values, like in the <code>padding</code> property above. This is useful when one or more of the values is obtained using a var or a function call:
+As you can see, property values could be strings, keywords, integers, or any other type that can be printed using <code>clojure.contrib.strib.as-str</code>. For multiple value properties, you have the option to use a sequence of values, like in the <code>padding</code> property above. This is useful when one or more of the values are obtained using a var or a function call:
 
 <pre>
 <code>
 (rule "#list"
   :padding [0 "5px" (calculate-bottom-padding 0 5) left-padding]) 
+</code>
+</pre>
+
+You can nest rules and the selector will be generated accordingly.
+
+<pre>
+<code>
+    (rule "#main, #secondary"
+      :padding "10px"
+
+      (rule "h1"   ; this will generate a rule for "#main h1, #secondary h1"
+        :color :blue)
+
+      :margin 0)   ; more properties here
+</code>
+</pre>
