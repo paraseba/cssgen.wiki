@@ -14,6 +14,20 @@ Sometimes you need to define a block of CSS properties for reuse,  without bindi
 </code>
 </pre>
 
+Other use of mixins is for grouping sets of properties, you could say an unnamed mixin:
+
+<pre>
+<code>
+  (rule ".cell"
+    :display :block
+    :background-color (col :#ccc)
+    (if using-borders?
+      (mixin
+        :padding "3px"
+        :border [:solid :1px border-color])))
+</code>
+</pre>
+
 Great results are obtained combining mixins with function calls
 
 <pre>
