@@ -1,0 +1,1 @@
+CSS rules are defined using the <code>rule</code> function
