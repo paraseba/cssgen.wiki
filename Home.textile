@@ -1,1 +1,7 @@
-Welcome to the cssgen wiki!
+h1. cssgen
+
+cssgen is a "clojure":http://clojure.org/ library to generate CSS files from clojure code. Similar to Ruby's "sass":http://sass-lang.com/ but as an embedded DSL, which allows using the full clojure power to generate your CSS.
+
+h2. Read more
+
+* [[Motivation]]
