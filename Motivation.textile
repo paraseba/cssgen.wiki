@@ -1,4 +1,4 @@
-Cssgen is like [sass](http://sass-lang.com/) but embedded into clojure. I love sass, but I hate the fact that it's not
+Cssgen is like "sass":http://sass-lang.com/ but embedded into clojure. I love sass, but I hate the fact that it's not
 embedded, that means that you have to re-learn a lot of constructions already present in the host language (Ruby in the
 case of sass):
 
